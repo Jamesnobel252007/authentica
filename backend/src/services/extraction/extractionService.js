@@ -1,15 +1,23 @@
 const { extractText } = require("./ocrService");
 const { extractFields } = require("./fieldExtractor");
 
-const extractDocumentInformation = async (imagePath) => {
+const extractDocumentInformation = async (
+    filePath,
+    documentType
+) => {
 
-    const ocrResult = await extractText(imagePath);
+    const extractionResult = await extractText(
+        filePath,
+        documentType
+    );
 
-    const fields = extractFields(ocrResult.text);
+    const fields = extractFields(
+        extractionResult.text
+    );
 
     return {
-        text: ocrResult.text,
-        confidence: ocrResult.confidence,
+        text: extractionResult.text,
+        confidence: extractionResult.confidence,
         fields
     };
 };

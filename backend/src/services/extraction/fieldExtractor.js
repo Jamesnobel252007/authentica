@@ -1,10 +1,12 @@
 const extractFields = (text) => {
+
     const fields = {
         name: null,
         certificateNumber: null,
         course: null,
         institution: null,
-        issueDate: null
+        issueDate: null,
+        expiryDate: null
     };
 
     const lines = text
@@ -22,7 +24,10 @@ const extractFields = (text) => {
 
         if (/certificate\s*(no|number)\s*:/i.test(line)) {
             fields.certificateNumber = line
-                .replace(/certificate\s*(no|number)\s*:/i, "")
+                .replace(
+                    /certificate\s*(no|number)\s*:/i,
+                    ""
+                )
                 .trim();
         }
 
@@ -41,6 +46,12 @@ const extractFields = (text) => {
         if (/issue\s*date\s*:/i.test(line)) {
             fields.issueDate = line
                 .replace(/issue\s*date\s*:/i, "")
+                .trim();
+        }
+
+        if (/expiry\s*date\s*:/i.test(line)) {
+            fields.expiryDate = line
+                .replace(/expiry\s*date\s*:/i, "")
                 .trim();
         }
     }

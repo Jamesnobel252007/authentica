@@ -1,7 +1,9 @@
 const path = require("path");
 
 const processDocument = async (document) => {
-    const extension = path.extname(document.fileName).toLowerCase();
+    const extension = path
+        .extname(document.fileName)
+        .toLowerCase();
 
     let documentType = "unknown";
 

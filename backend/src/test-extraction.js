@@ -1,15 +1,35 @@
-const { extractFields } = require("./services/extraction/fieldExtractor");
+const {
+    extractText
+} = require("./services/extraction/ocrService");
 
-const text = `
-Certificate of Completion
+const test = async () => {
 
-Name: John Doe
-Certificate No: CERT-2026-001
-Course: Computer Science
-Institution: Example University
-Issue Date: 2026-08-20
-`;
+    try {
 
-const fields = extractFields(text);
+        const filePath =
+            "uploads/pdf-pages/1788544042249-442938014.docx";
 
-console.log(fields);
+        const result = await extractText(
+            filePath,
+            "docx"
+        );
+
+        console.log("\n========== EXTRACTION RESULT ==========\n");
+
+        console.log(result);
+
+        console.log(
+            "\n=======================================\n"
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Extraction test failed:",
+            error
+        );
+
+    }
+};
+
+test();
