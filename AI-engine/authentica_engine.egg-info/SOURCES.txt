@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+authentica/__init__.py
+authentica/analyzers.py
+authentica/cli.py
+authentica/evaluation.py
+authentica/models.py
+authentica/pipeline.py
+authentica/providers.py
+authentica_engine.egg-info/PKG-INFO
+authentica_engine.egg-info/SOURCES.txt
+authentica_engine.egg-info/dependency_links.txt
+authentica_engine.egg-info/entry_points.txt
+authentica_engine.egg-info/requires.txt
+authentica_engine.egg-info/top_level.txt
+tests/test_engine.py

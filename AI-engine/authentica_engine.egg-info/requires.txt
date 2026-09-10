@@ -1,0 +1,12 @@
+pillow>=10.0
+numpy>=1.24
+pypdf>=4.0
+PyMuPDF>=1.23
+
+[test]
+pytest>=8.0
+
+[vision]
+opencv-python>=4.8
+pytesseract>=0.3.10
+pyzbar>=0.1.9

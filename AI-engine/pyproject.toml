@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "authentica-engine"
+version = "0.1.0"
+description = "Evidence-first document authenticity analysis engine"
+requires-python = ">=3.10"
+dependencies = [
+  "pillow>=10.0",
+  "numpy>=1.24",
+  "pypdf>=4.0",
+  "PyMuPDF>=1.23",
+]
+
+[project.optional-dependencies]
+vision = ["opencv-python>=4.8", "pytesseract>=0.3.10", "pyzbar>=0.1.9"]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+authentica-analyze = "authentica.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,2 @@
+[console_scripts]
+authentica-analyze = authentica.cli:main

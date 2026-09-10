@@ -1,0 +1,692 @@
+{
+  "document": {
+    "type": "Academic Certificate",
+    "classification_confidence": 0.55,
+    "page_count": 1,
+    "file_type": ".jpeg",
+    "preprocessing_operations": [
+      "original preserved; analysis uses temporary rendered/normalized copies",
+      "normalized EXIF orientation"
+    ]
+  },
+  "risk_assessment": {
+    "score": 0,
+    "level": "LOW RISK / LIMITED EVIDENCE",
+    "verification_status": "LIMITED_EVIDENCE",
+    "confidence": 0.881,
+    "contributions": []
+  },
+  "verification_summary": "Suspicion score 0/100: LOW RISK / LIMITED EVIDENCE. Verification status: LIMITED_EVIDENCE. Evidence confidence: 0.88.",
+  "signals": {
+    "ocr": {
+      "status": "AVAILABLE",
+      "pages": [
+        {
+          "status": "AVAILABLE",
+          "page": 1,
+          "text": "Linked[fJ Learning Artificial Intelligence Foundations: Thinking Machines Course completed by Noorul Ashrin Aug 27, 2026 at 10:38AM UTC + 1 hour 36 minutes Top skills covered ( Machine Learning ) ( Artificial Intelligence (Al) ) ( Artificial Intelligence Foundations ) Certificate ID;",
+          "elements": [
+            {
+              "text": "Linked[fJ",
+              "confidence": 0.24,
+              "bbox": [
+                385,
+                94,
+                156,
+                39
+              ],
+              "line": 1,
+              "block": 2
+            },
+            {
+              "text": "Learning",
+              "confidence": 0.96,
+              "bbox": [
+                552,
+                100,
+                132,
+                34
+              ],
+              "line": 1,
+              "block": 2
+            },
+            {
+              "text": "Artificial",
+              "confidence": 0.96,
+              "bbox": [
+                164,
+                225,
+                177,
+                37
+              ],
+              "line": 1,
+              "block": 3
+            },
+            {
+              "text": "Intelligence",
+              "confidence": 0.95,
+              "bbox": [
+                360,
+                225,
+                255,
+                47
+              ],
+              "line": 1,
+              "block": 3
+            },
+            {
+              "text": "Foundations:",
+              "confidence": 0.96,
+              "bbox": [
+                633,
+                225,
+                281,
+                37
+              ],
+              "line": 1,
+              "block": 3
+            },
+            {
+              "text": "Thinking",
+              "confidence": 0.96,
+              "bbox": [
+                334,
+                283,
+                184,
+                46
+              ],
+              "line": 2,
+              "block": 3
+            },
+            {
+              "text": "Machines",
+              "confidence": 0.96,
+              "bbox": [
+                537,
+                283,
+                208,
+                37
+              ],
+              "line": 2,
+              "block": 3
+            },
+            {
+              "text": "Course",
+              "confidence": 0.96,
+              "bbox": [
+                359,
+                373,
+                70,
+                17
+              ],
+              "line": 1,
+              "block": 4
+            },
+            {
+              "text": "completed",
+              "confidence": 0.96,
+              "bbox": [
+                437,
+                373,
+                108,
+                21
+              ],
+              "line": 1,
+              "block": 4
+            },
+            {
+              "text": "by",
+              "confidence": 0.93,
+              "bbox": [
+                554,
+                373,
+                22,
+                21
+              ],
+              "line": 1,
+              "block": 4
+            },
+            {
+              "text": "Noorul",
+              "confidence": 0.92,
+              "bbox": [
+                585,
+                373,
+                63,
+                17
+              ],
+              "line": 1,
+              "block": 4
+            },
+            {
+              "text": "Ashrin",
+              "confidence": 0.92,
+              "bbox": [
+                656,
+                373,
+                59,
+                17
+              ],
+              "line": 1,
+              "block": 4
+            },
+            {
+              "text": "Aug",
+              "confidence": 0.96,
+              "bbox": [
+                297,
+                407,
+                37,
+                20
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "27,",
+              "confidence": 0.95,
+              "bbox": [
+                343,
+                406,
+                25,
+                18
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "2026",
+              "confidence": 0.95,
+              "bbox": [
+                376,
+                406,
+                46,
+                17
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "at",
+              "confidence": 0.96,
+              "bbox": [
+                429,
+                408,
+                19,
+                15
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "10:38AM",
+              "confidence": 0.96,
+              "bbox": [
+                456,
+                406,
+                81,
+                17
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "UTC",
+              "confidence": 0.95,
+              "bbox": [
+                547,
+                406,
+                40,
+                17
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "+",
+              "confidence": 0.4,
+              "bbox": [
+                596,
+                413,
+                4,
+                3
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "1",
+              "confidence": 0.93,
+              "bbox": [
+                608,
+                407,
+                8,
+                15
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "hour",
+              "confidence": 0.95,
+              "bbox": [
+                624,
+                406,
+                43,
+                17
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "36",
+              "confidence": 0.96,
+              "bbox": [
+                675,
+                407,
+                22,
+                16
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "minutes",
+              "confidence": 0.96,
+              "bbox": [
+                705,
+                407,
+                77,
+                16
+              ],
+              "line": 2,
+              "block": 4
+            },
+            {
+              "text": "Top",
+              "confidence": 0.96,
+              "bbox": [
+                450,
+                472,
+                37,
+                19
+              ],
+              "line": 1,
+              "block": 5
+            },
+            {
+              "text": "skills",
+              "confidence": 0.96,
+              "bbox": [
+                495,
+                471,
+                44,
+                17
+              ],
+              "line": 1,
+              "block": 5
+            },
+            {
+              "text": "covered",
+              "confidence": 0.96,
+              "bbox": [
+                547,
+                471,
+                81,
+                17
+              ],
+              "line": 1,
+              "block": 5
+            },
+            {
+              "text": "(",
+              "confidence": 0.91,
+              "bbox": [
+                201,
+                523,
+                1,
+                3
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "Machine",
+              "confidence": 0.95,
+              "bbox": [
+                217,
+                521,
+                63,
+                12
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "Learning",
+              "confidence": 0.9,
+              "bbox": [
+                286,
+                522,
+                65,
+                14
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": ")",
+              "confidence": 0.85,
+              "bbox": [
+                366,
+                523,
+                1,
+                8
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "(",
+              "confidence": 0.92,
+              "bbox": [
+                375,
+                511,
+                9,
+                32
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "Artificial",
+              "confidence": 0.96,
+              "bbox": [
+                392,
+                511,
+                61,
+                32
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "Intelligence",
+              "confidence": 0.95,
+              "bbox": [
+                461,
+                511,
+                83,
+                32
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "(Al)",
+              "confidence": 0.93,
+              "bbox": [
+                552,
+                522,
+                23,
+                13
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": ")",
+              "confidence": 0.87,
+              "bbox": [
+                588,
+                523,
+                1,
+                8
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "(",
+              "confidence": 0.68,
+              "bbox": [
+                601,
+                521,
+                1,
+                11
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "Artificial",
+              "confidence": 0.96,
+              "bbox": [
+                614,
+                511,
+                60,
+                32
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "Intelligence",
+              "confidence": 0.83,
+              "bbox": [
+                682,
+                511,
+                85,
+                32
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "Foundations",
+              "confidence": 0.93,
+              "bbox": [
+                774,
+                521,
+                92,
+                12
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": ")",
+              "confidence": 0.89,
+              "bbox": [
+                878,
+                528,
+                1,
+                3
+              ],
+              "line": 1,
+              "block": 6
+            },
+            {
+              "text": "Certificate",
+              "confidence": 0.24,
+              "bbox": [
+                286,
+                701,
+                33,
+                8
+              ],
+              "line": 1,
+              "block": 9
+            },
+            {
+              "text": "ID;",
+              "confidence": 0.75,
+              "bbox": [
+                339,
+                701,
+                21,
+                8
+              ],
+              "line": 1,
+              "block": 9
+            }
+          ],
+          "lines": [
+            "Linked[fJ Learning",
+            "Artificial Intelligence Foundations:",
+            "Thinking Machines",
+            "Course completed by Noorul Ashrin",
+            "Aug 27, 2026 at 10:38AM UTC + 1 hour 36 minutes",
+            "Top skills covered",
+            "( Machine Learning ) ( Artificial Intelligence (Al) ) ( Artificial Intelligence Foundations )",
+            "Certificate ID;"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    "tamper": {
+      "status": "AVAILABLE",
+      "tamper_score": 0,
+      "confidence": 0.0,
+      "indicators": [],
+      "evidence": [],
+      "suspicious_regions": []
+    },
+    "forensics": [
+      {
+        "status": "AVAILABLE",
+        "page": 1,
+        "ela_baseline": 0.141,
+        "noise_variance_median": 157.795,
+        "suspicious_regions": [],
+        "evidence": []
+      }
+    ],
+    "template": {
+      "status": "NOT_AVAILABLE",
+      "reason": "No trusted template supplied",
+      "evidence": []
+    },
+    "qr": {
+      "status": "AVAILABLE",
+      "items": [],
+      "evidence": [
+        {
+          "code": "QR_SCAN_COMPLETE",
+          "message": "QR/barcode scan completed; 0 code(s) decoded.",
+          "severity": "info",
+          "confidence": 0.85,
+          "page": 1,
+          "bbox": null,
+          "details": {}
+        }
+      ]
+    },
+    "metadata": {
+      "status": "AVAILABLE",
+      "properties": {
+        "format": "JPEG",
+        "dimensions": [
+          1080,
+          810
+        ],
+        "mode": "RGB",
+        "orientation": null,
+        "exif": {},
+        "image_info": {
+          "jfif": "257",
+          "jfif_version": "(1, 1)",
+          "jfif_unit": "0",
+          "jfif_density": "(1, 1)",
+          "progressive": "1",
+          "progression": "1"
+        },
+        "filesystem_modified_utc": "2026-09-09T14:48:22.758649+05:30"
+      },
+      "evidence": []
+    },
+    "consistency": {
+      "status": "AVAILABLE",
+      "document_type": "Academic Certificate",
+      "issues": [],
+      "evidence": [
+        {
+          "code": "INTERNAL_CHECK_COMPLETE",
+          "message": "QR comparison skipped because decoding or a comparable visible identifier was unavailable.",
+          "severity": "info",
+          "confidence": 0.6,
+          "page": null,
+          "bbox": null,
+          "details": {}
+        }
+      ]
+    }
+  },
+  "extracted_fields": [
+    {
+      "field": "recipient_name",
+      "value": "Noorul Ashrin",
+      "confidence": 0.92,
+      "page": 1,
+      "bbox": [
+        585,
+        373,
+        130,
+        17
+      ],
+      "source": "ocr_line"
+    },
+    {
+      "field": "completion_date",
+      "value": "Aug 27, 2026",
+      "confidence": 0.953,
+      "page": 1,
+      "bbox": [
+        297,
+        406,
+        125,
+        21
+      ],
+      "source": "ocr_line"
+    },
+    {
+      "field": "duration",
+      "value": "1 hour 36 minutes",
+      "confidence": 0.95,
+      "page": 1,
+      "bbox": [
+        608,
+        406,
+        174,
+        17
+      ],
+      "source": "ocr_line"
+    },
+    {
+      "field": "course_program_title",
+      "value": "Artificial Intelligence Foundations: Thinking Machines",
+      "confidence": 0.958,
+      "page": 1,
+      "bbox": [
+        164,
+        225,
+        750,
+        104
+      ],
+      "source": "ocr_layout"
+    }
+  ],
+  "suspicious_regions": [],
+  "key_findings": [],
+  "passed_checks": [
+    "OCR completed with spatial text evidence.",
+    "Forensic analysis completed with no suspicious regions detected."
+  ],
+  "failed_checks": [],
+  "warnings": [
+    "template: No trusted template supplied"
+  ],
+  "recommended_action": "HUMAN REVIEW REQUIRED",
+  "ai_explanation": "The document was classified as Academic Certificate (confidence 0.55). OCR extracted text with bounding boxes. Forensic analysis found no suspicious regions. Template comparison was unavailable: No trusted template supplied. The final status is LOW RISK / LIMITED EVIDENCE because the score reflects detected suspicion, while unavailable checks leave verification incomplete."
+}
