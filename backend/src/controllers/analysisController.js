@@ -4,13 +4,14 @@ const mongoose = require("mongoose");
 const Document = require("../models/Document");
 const Analysis = require("../models/Analysis");
 
-const {
-    processDocument
-} = require("../services/document/documentProcessor");
 
 const {
-    extractDocumentInformation
-} = require("../services/extraction/extractionService");
+    analyzeDocumentWithAI
+} = require("../services/ai/aiEngineService");
+
+const {
+    mapAIResultToAnalysis
+} = require("../services/ai/aiResultMapper");
 
 
 // ==========================================
@@ -145,211 +146,183 @@ const getAnalysis = async (req, res) => {
 // ==========================================
 
 const processAnalysis = async (req, res) => {
-
     try {
-
         const { analysisId } = req.params;
 
-        // Validate ID
         if (!mongoose.Types.ObjectId.isValid(analysisId)) {
-
             return res.status(400).json({
                 success: false,
                 message: "Invalid analysis ID"
             });
-
         }
 
-        // Find analysis
-        const analysis =
-            await Analysis.findById(analysisId);
+        const analysis = await Analysis.findById(analysisId);
 
         if (!analysis) {
-
             return res.status(404).json({
                 success: false,
                 message: "Analysis not found"
             });
-
         }
 
         // Prevent duplicate processing
         if (analysis.status === "processing") {
-
             return res.status(409).json({
                 success: false,
                 message: "Analysis is already processing"
             });
-
         }
 
         if (analysis.status === "completed") {
-
             return res.status(409).json({
                 success: false,
                 message: "Analysis is already completed",
                 analysis
             });
-
         }
 
-        // Get document
-        const document =
-            await Document.findById(
-                analysis.documentId
-            );
+        const document = await Document.findById(
+            analysis.documentId
+        );
 
         if (!document) {
-
             return res.status(404).json({
                 success: false,
                 message: "Document not found"
             });
-
         }
 
-        // =====================================
-        // DOCUMENT PROCESSING
-        // =====================================
+        // -----------------------------------------
+        // 1. Mark processing
+        // -----------------------------------------
 
-        const processedDocument =
-            await processDocument(document);
+        analysis.status = "processing";
+        analysis.error = null;
 
-        console.log(
-            "Processed document:",
-            processedDocument
-        );
-
-        document.documentType =
-            processedDocument.documentType;
+        await analysis.save();
 
         document.status = "processing";
 
         await document.save();
 
+        console.log(
+            `Starting AI analysis for ${analysisId}`
+        );
 
-        // =====================================
-        // MARK ANALYSIS PROCESSING
-        // =====================================
+        // -----------------------------------------
+        // 2. Send document to Python AI engine
+        // -----------------------------------------
 
-        analysis.status = "uploaded";
+        const aiResult =
+            await analyzeDocumentWithAI(
+                document.filePath
+            );
 
+        console.log(
+            "AI analysis completed successfully"
+        );
+
+        // -----------------------------------------
+        // 3. Convert AI result to MongoDB structure
+        // -----------------------------------------
+
+        const mappedResult =
+            mapAIResultToAnalysis(aiResult);
+
+        console.log(
+            "AI result mapped successfully"
+        );
+
+        // -----------------------------------------
+        // 4. Save AI result to Analysis
+        // -----------------------------------------
+
+        analysis.extraction =
+            mappedResult.extraction;
+
+        analysis.forensics =
+            mappedResult.forensics;
+
+        analysis.verification =
+            mappedResult.verification;
+
+        analysis.riskScore =
+            mappedResult.riskScore;
+
+        analysis.finalStatus =
+            mappedResult.finalStatus;
+
+        analysis.evidence =
+            mappedResult.evidence;
+
+        analysis.status = "completed";
         analysis.error = null;
 
         await analysis.save();
 
+        // -----------------------------------------
+        // 5. Mark document completed
+        // -----------------------------------------
 
-        // =====================================
-        // EXTRACTION
-        // =====================================
-
-        console.log(
-            "Starting extraction..."
-        );
-
-        const extraction =
-            await extractDocumentInformation(
-                document.filePath,
-                document.documentType
-            );
-
-        console.log(
-            "Extraction completed"
-        );
-
-        console.log(
-            "Extracted fields:",
-            extraction.fields
-        );
-
-
-        // Save extraction
-        analysis.extraction = {
-            text: extraction.text,
-            fields: extraction.fields,
-            confidence: extraction.confidence
-        };
-
-
-        // =====================================
-        // TEMPORARY FINAL RESULT
-        // =====================================
-
-        analysis.status = "completed";
-
-        analysis.finalStatus = "needs_review";
-
-        analysis.riskScore = 50;
-
-        await analysis.save();
-
-
-        // Document completed
         document.status = "completed";
 
         await document.save();
 
+        console.log(
+            `Analysis ${analysisId} completed`
+        );
 
         return res.status(200).json({
-
             success: true,
-
-            message:
-                "Analysis completed successfully",
-
+            message: "Analysis completed successfully",
             analysis
-
         });
 
     } catch (error) {
-
-    console.error(
-        "Analysis processing error:",
-        error
-    );
-
-    try {
-
-        const { analysisId } = req.params;
-
-        await Analysis.findByIdAndUpdate(
-            analysisId,
-            {
-                status: "failed",
-                error: error.message
-            }
+        console.error(
+            "Analysis processing error:",
+            error
         );
 
-        const failedAnalysis =
-            await Analysis.findById(analysisId);
+        try {
+            const { analysisId } = req.params;
 
-        if (failedAnalysis) {
+            const failedAnalysis =
+                await Analysis.findById(
+                    analysisId
+                );
 
-            await Document.findByIdAndUpdate(
-                failedAnalysis.documentId,
-                {
-                    status: "failed"
-                }
+            if (failedAnalysis) {
+                failedAnalysis.status = "failed";
+                failedAnalysis.error =
+                    error.message;
+
+                await failedAnalysis.save();
+
+                await Document.findByIdAndUpdate(
+                    failedAnalysis.documentId,
+                    {
+                        status: "failed"
+                    }
+                );
+            }
+        } catch (updateError) {
+            console.error(
+                "Failed to update failed analysis:",
+                updateError
             );
         }
 
-    } catch (updateError) {
-
-        console.error(
-            "Failed to update failed analysis:",
-            updateError
-        );
+        return res.status(500).json({
+            success: false,
+            error: {
+                code: "ANALYSIS_PROCESSING_FAILED",
+                message: "Document analysis failed"
+            }
+        });
     }
+};
 
-    return res.status(500).json({
-        success: false,
-        error: {
-            code: "ANALYSIS_PROCESSING_FAILED",
-            message: "Document analysis failed"
-        }
-    });
-}
-}
 
 module.exports = {
     createAnalysis,

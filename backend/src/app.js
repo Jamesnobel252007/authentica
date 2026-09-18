@@ -5,6 +5,7 @@ const morgan = require("morgan");
 
 const documentRoutes = require("./routes/documentRoutes");
 const analysisRoutes = require("./routes/analysisRoutes");
+const authRoutes = require("./routes/authRoutes");
 const multer = require("multer");
 const app = express();
 
@@ -23,6 +24,7 @@ app.get("/api/health", (req, res) => {
     });
 });
 
+app.use("/api/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
 app.use("/api/analysis", analysisRoutes);
 app.use((err, req, res, next) => {
